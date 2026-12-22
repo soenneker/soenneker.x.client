@@ -13,13 +13,7 @@ public sealed class XHttpClient : IXHttpClient
 {
     private readonly IHttpClientCache _httpClientCache;
 
-    private static readonly string _prefix = nameof(XHttpClient) + "-" + System.Security.Cryptography.RandomNumberGenerator.GetHexString(16, lowercase: true);
-    private static long _nextId;
-    private readonly string _clientId = string.Create(_prefix.Length + 16, Interlocked.Increment(ref _nextId), static (buffer, id) =>
-    {
-        _prefix.AsSpan().CopyTo(buffer);
-        id.TryFormat(buffer[_prefix.Length..], out _, "x16");
-    });
+    private readonly string _clientId = $"{nameof(XHttpClient)}-{Guid.NewGuid():N}";
 
     private static readonly Uri _prodBaseUri = new("https://api.x.com/2/", UriKind.Absolute);
 
